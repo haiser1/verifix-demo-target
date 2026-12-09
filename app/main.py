@@ -8,6 +8,9 @@ from app.models import (
     OrderResult,
     OrderTotal,
 )
+from app.observability import init_sentry
+
+init_sentry()
 
 app = FastAPI(
     title="Orders & Billing API",
