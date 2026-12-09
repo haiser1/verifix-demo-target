@@ -1,9 +1,10 @@
 """Sentry initialization for the demo target service.
 
 Sentry is optional: without ``SENTRY_DSN`` the service starts normally and
-unhandled exceptions stay local. The bundled FastAPI integration captures
-unhandled request exceptions, and the logging integration sends standard
-``logging`` records at INFO and above to Sentry Logs.
+unhandled exceptions stay local. The app reports unhandled request exceptions
+as Sentry issues, and the logging integration sends standard ``logging`` records
+at INFO and above to Sentry Logs. Issue events, unlike logs, can trigger
+Sentry issue webhook alerts.
 """
 
 from __future__ import annotations
