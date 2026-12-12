@@ -17,7 +17,7 @@ def percentage_discount(amount_cents: int, percent: int) -> int:
 
 
 def promo_discount(amount_cents: int, promo_code: str) -> int:
-    return percentage_discount(amount_cents, PROMO_PERCENTAGES[promo_code])
+    return percentage_discount(amount_cents, PROMO_PERCENTAGES.get(promo_code, 0))
 
 
 def convert_total(amount_cents: int, currency: str) -> dict[str, int | str]:
