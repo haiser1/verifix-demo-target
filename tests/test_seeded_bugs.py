@@ -6,6 +6,8 @@ client = TestClient(app, raise_server_exceptions=False)
 
 
 def test_bug_1_optional_promo_omitted_crashes() -> None:
+    # Bug 1 is fixed: optional promo omitted no longer crashes.
+    # Order creation should succeed with empty promo_code and 0 discount.
     response = client.post(
         "/api/orders",
         json={
@@ -13,7 +15,10 @@ def test_bug_1_optional_promo_omitted_crashes() -> None:
             "items": [{"sku": "sku_widget", "quantity": 1, "unit_price_cents": 1999}],
         },
     )
-    assert response.status_code == 500
+    assert response.status_code == 201
+    data = response.json()
+    assert data["promo_code"] == ""
+    assert data["discount_cents"] == 0
 
 
 def test_bug_2_multi_currency_conversion_crashes() -> None:
