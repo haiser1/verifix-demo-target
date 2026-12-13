@@ -5,12 +5,19 @@ from app.main import app
 client = TestClient(app, raise_server_exceptions=False)
 
 
-def test_bug_1_optional_promo_omitted_crashes() -> None:
+def test_bug_1_optional_promo_omitted_succeeds() -> None:
     response = client.post(
-        "/api/inventory/check",
-        json={"items": []},
+        "/api/orders",
+        json={
+            "customer_id": "cust_42",
+            "items": [{"sku": "sku_widget", "quantity": 1, "unit_price_cents": 1999}],
+        },
     )
-    assert response.status_code == 500
+    assert response.status_code == 201
+    body = response.json()
+    assert body["promo_code"] == ""
+    assert body["discount_cents"] == 0
+    assert body["total_cents"] == 1999
 
 
 def test_bug_2_multi_currency_conversion_crashes() -> None:

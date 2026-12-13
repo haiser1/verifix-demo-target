@@ -20,7 +20,7 @@ _SEEDED_ORDERS: dict[str, dict[str, Any]] = {
 
 def create_order(request: OrderDraft) -> OrderResult:
     subtotal = sum(item.unit_price_cents * item.quantity for item in request.items)
-    promo_code = request.promo["code"] if request.promo else ""
+    promo_code = (request.promo or {}).get("code", "")
     discount = promo_discount(subtotal, promo_code)
     total = subtotal - discount
     order_id = f"ord_{uuid4().hex[:12]}"
