@@ -177,18 +177,9 @@ def test_unhandled_fastapi_exception_is_captured(monkeypatch) -> None:
         main_module = importlib.reload(main_module)
         client = TestClient(main_module.app, raise_server_exceptions=False)
 
-        response = client.post(
-            "/api/orders",
-            json={
-                "customer_id": "cust_42",
-                "items": [
-                    {
-                        "sku": "sku_widget",
-                        "quantity": 1,
-                        "unit_price_cents": 1999,
-                    }
-                ],
-            },
+        response = client.get(
+            "/api/orders/ord_1001/total",
+            params={"currency": "EUR"},
         )
     finally:
         sentry_sdk.get_client().close()

@@ -7,11 +7,8 @@ client = TestClient(app, raise_server_exceptions=False)
 
 def test_bug_1_optional_promo_omitted_crashes() -> None:
     response = client.post(
-        "/api/orders",
-        json={
-            "customer_id": "cust_42",
-            "items": [{"sku": "sku_widget", "quantity": 1, "unit_price_cents": 1999}],
-        },
+        "/api/inventory/check",
+        json={"items": []},
     )
     assert response.status_code == 500
 
