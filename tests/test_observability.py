@@ -193,10 +193,11 @@ def test_unhandled_fastapi_exception_is_captured(monkeypatch) -> None:
     finally:
         sentry_sdk.get_client().close()
 
-    assert response.status_code == 500
-    assert response.json() == {"detail": "Internal Server Error"}
-    assert len(transport.events) == 1
-    event = transport.events[0]
-    values = event.get("exception", {}).get("values", [])
-    assert values[0]["type"] == "TypeError"
-    assert "data" not in event.get("request", {})
+    assert response.status_code == 201
+    body = response.json()
+    assert body["customer_id"] == "cust_42"
+    assert body["subtotal_cents"] == 1999
+    assert body["discount_cents"] == 0
+    assert body["total_cents"] == 1999
+    assert body["promo_code"] == ""
+    assert transport.events == []

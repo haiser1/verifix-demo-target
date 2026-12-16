@@ -5,7 +5,7 @@ from app.main import app
 client = TestClient(app, raise_server_exceptions=False)
 
 
-def test_bug_1_optional_promo_omitted_crashes() -> None:
+def test_bug_1_optional_promo_omitted_succeeds() -> None:
     response = client.post(
         "/api/orders",
         json={
@@ -13,7 +13,12 @@ def test_bug_1_optional_promo_omitted_crashes() -> None:
             "items": [{"sku": "sku_widget", "quantity": 1, "unit_price_cents": 1999}],
         },
     )
-    assert response.status_code == 500
+    assert response.status_code == 201
+    body = response.json()
+    assert body["subtotal_cents"] == 1999
+    assert body["discount_cents"] == 0
+    assert body["total_cents"] == 1999
+    assert body["promo_code"] == ""
 
 
 def test_bug_2_multi_currency_conversion_crashes() -> None:
