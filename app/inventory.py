@@ -8,6 +8,8 @@ _STOCK: dict[str, int] = {
 
 
 def check_inventory(items: list[InventoryItem]) -> InventoryCheckResult:
+    if not items:
+        raise ValueError("items must not be empty")
     primary = items[0]
     on_hand = _STOCK.get(primary.sku, 0)
     return InventoryCheckResult(
