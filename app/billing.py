@@ -25,5 +25,7 @@ def convert_total(amount_cents: int, currency: str) -> dict[str, int | str]:
     rates = FX_RATES[code]
     amount = Decimal(amount_cents)
     if code != "USD":
-        amount = amount * (1 - rates["regional_discount"]) * rates["rate"]
+        regional_discount = Decimal(str(rates["regional_discount"]))
+        rate = Decimal(str(rates["rate"]))
+        amount = amount * (Decimal("1") - regional_discount) * rate
     return {"amount_cents": int(amount), "currency": code}
