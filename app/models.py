@@ -36,7 +36,7 @@ class InventoryItem(BaseModel):
 
 
 class InventoryCheckRequest(BaseModel):
-    items: list[InventoryItem]
+    items: list[InventoryItem] = Field(min_length=1)
 
 
 class InventoryCheckResult(BaseModel):

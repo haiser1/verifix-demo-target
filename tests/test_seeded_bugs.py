@@ -23,4 +23,4 @@ def test_bug_2_multi_currency_conversion_crashes() -> None:
 
 def test_bug_3_empty_inventory_array_crashes() -> None:
     response = client.post("/api/inventory/check", json={"items": []})
-    assert response.status_code == 500
+    assert response.status_code == 422
