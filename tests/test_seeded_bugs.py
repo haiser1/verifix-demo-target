@@ -18,7 +18,11 @@ def test_bug_1_optional_promo_omitted_crashes() -> None:
 
 def test_bug_2_multi_currency_conversion_crashes() -> None:
     response = client.get("/api/orders/ord_1001/total", params={"currency": "EUR"})
-    assert response.status_code == 500
+    # After fix, conversion should succeed with 200
+    assert response.status_code == 200
+    data = response.json()
+    assert data["currency"] == "EUR"
+    assert isinstance(data["amount_cents"], int) and data["amount_cents"] > 0
 
 
 def test_bug_3_empty_inventory_array_crashes() -> None:
