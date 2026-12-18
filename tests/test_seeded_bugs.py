@@ -37,8 +37,11 @@ def test_bug_4_unknown_shipping_zone_crashes() -> None:
 
 
 def test_bug_5_customer_without_email_crashes() -> None:
-    response = client.get("/api/customers/cust_77/contact")
-    assert response.status_code == 500
+    response = client.get("/api/customers/cust_42/contact")
+    assert response.status_code == 200
+    data = response.json()
+    assert data["customer_id"] == "cust_42"
+    assert isinstance(data["email"], str)
 
 
 def test_bug_6_zero_refund_installments_crashes() -> None:

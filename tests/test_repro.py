@@ -1,11 +1,11 @@
-from app.models import OrderDraft, OrderItem
-from app.orders import create_order
+from fastapi.testclient import TestClient
+
+from app.main import app
 
 
-def test_create_order_without_promo():
-    request = OrderDraft(
-        customer_id="cust_42",
-        items=[OrderItem(sku="SKU-001", quantity=1, unit_price_cents=1000)],
-    )
-    result = create_order(request)
-    assert result.promo_code == ""
+def test_unknown_customer_contact_returns_not_found() -> None:
+    client = TestClient(app)
+
+    response = client.get("/api/customers/jdks/contact")
+
+    assert response.status_code == 404
