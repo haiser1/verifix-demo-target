@@ -41,9 +41,9 @@ def test_bug_5_customer_without_email_crashes() -> None:
     assert response.status_code == 500
 
 
-def test_bug_6_zero_refund_installments_crashes() -> None:
+def test_bug_6_zero_refund_installments_is_rejected() -> None:
     response = client.post(
         "/api/refunds/quote",
         json={"order_id": "ord_1001", "amount_cents": 3998, "installments": 0},
     )
-    assert response.status_code == 500
+    assert response.status_code == 422

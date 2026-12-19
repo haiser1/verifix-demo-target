@@ -59,7 +59,7 @@ class CustomerContact(BaseModel):
 class RefundQuoteRequest(BaseModel):
     order_id: str
     amount_cents: int = Field(gt=0)
-    installments: int = 1
+    installments: int = Field(default=1, gt=0)
 
 
 class RefundQuote(BaseModel):
