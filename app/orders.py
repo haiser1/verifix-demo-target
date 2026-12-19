@@ -1,6 +1,8 @@
 from typing import Any
 from uuid import uuid4
 
+from fastapi import HTTPException
+
 from app.billing import convert_total, promo_discount
 from app.models import OrderDraft, OrderResult, OrderTotal
 
@@ -47,7 +49,9 @@ def create_order(request: OrderDraft) -> OrderResult:
 
 
 def get_order_total(order_id: str, currency: str) -> OrderTotal:
-    order = _SEEDED_ORDERS[order_id]
+    order = _SEEDED_ORDERS.get(order_id)
+    if order is None:
+        raise HTTPException(status_code=404, detail="Order not found") from None
     converted = convert_total(int(order["total_cents"]), currency)
     return OrderTotal(
         order_id=order_id,
