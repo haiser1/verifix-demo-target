@@ -3,6 +3,7 @@ from app.models import ShippingQuote
 SHIPPING_RATES_CENTS: dict[str, int] = {
     "US": 500,
     "EU": 900,
+    "APAC": 1200,
 }
 FREE_SHIPPING_THRESHOLD_CENTS = 5000
 

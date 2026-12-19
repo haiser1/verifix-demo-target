@@ -28,12 +28,14 @@ def test_bug_3_empty_inventory_array_crashes() -> None:
     assert response.status_code == 500
 
 
-def test_bug_4_unknown_shipping_zone_crashes() -> None:
+def test_bug_4_apac_shipping_zone_is_supported() -> None:
     response = client.get(
         "/api/shipping/quote",
         params={"subtotal_cents": 1000, "zone": "APAC"},
     )
-    assert response.status_code == 500
+    assert response.status_code == 200
+    data = response.json()
+    assert data["shipping_cents"] == 1200
 
 
 def test_bug_5_customer_without_email_crashes() -> None:
