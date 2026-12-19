@@ -10,5 +10,6 @@ _CUSTOMERS: dict[str, dict[str, Any]] = {
 
 def get_customer_contact(customer_id: str) -> CustomerContact:
     profile = _CUSTOMERS[customer_id]
-    email = profile["email"].lower()
+    stored_email = profile.get("email")
+    email = stored_email.lower() if isinstance(stored_email, str) else ""
     return CustomerContact(customer_id=customer_id, email=email)
